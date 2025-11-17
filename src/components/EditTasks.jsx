@@ -1,0 +1,152 @@
+import api from "../init/api.js"
+import React, { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+
+export default function EditTasks() {
+  const token = localStorage.getItem("tokens");
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const [tasks, setTasks] = useState({
+    name: "",
+    dueDate: "",
+    desc: "",
+    owner: "",
+  });
+  const handleChange = (e) => {
+    setTasks((p) => ({ ...p, [e.target.name]: e.target.value }));
+  };
+  //get task
+  const getAllTasks = async () => {
+    const res = await api.get(`/tasks/${id}`, {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    console.log("details for edit", res.data);
+    setTasks(res.data);
+  };
+  useEffect(() => {
+    getAllTasks();
+  }, []);
+  //edit tasks
+  const handleEditTasks = async (e) => {
+    e.preventDefault();
+    console.log("edit ready to send to axios", tasks);
+    try {
+      await api.patch(`/tasks/${id}/edit`, tasks, {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      navigate(`/tasks/${id}`);
+    } catch (error) {
+      const errors = error.config;
+      console.log("url", errors.url);
+      console.log("method", errors.method);
+      console.log("headers", errors.headers);
+      console.log("data", errors.data);
+    }
+  };
+  return (
+    <div className="min-vh-100 bg-light" style={{ paddingTop: "80px" }}>
+      <div className="container py-5">
+        <div className="row justify-content-center">
+          <div className="col-12 col-md-8 col-lg-6">
+            <div className="card shadow-lg border-0">
+              <div className="card-header bg-warning text-dark text-center py-4">
+                <h2 className="mb-0 fw-bold">
+                  <i className="fas fa-edit me-2"></i>
+                  Edit Task
+                </h2>
+              </div>
+              
+              <div className="card-body p-4">
+                <form onSubmit={handleEditTasks}>
+                  <div className="mb-3">
+                    <label className="form-label fw-semibold">
+                      <i className="fas fa-tag me-2 text-warning"></i>
+                      Task Name
+                    </label>
+                    <input
+                      type="text"
+                      value={tasks.name}
+                      placeholder="Enter task name"
+                      onChange={handleChange}
+                      name="name"
+                      className="form-control form-control-lg"
+                      required
+                    />
+                  </div>
+                  
+                  <div className="mb-3">
+                    <label className="form-label fw-semibold">
+                      <i className="fas fa-align-left me-2 text-warning"></i>
+                      Description
+                    </label>
+                    <textarea
+                      value={tasks.desc}
+                      placeholder="Enter task description"
+                      onChange={handleChange}
+                      name="desc"
+                      className="form-control"
+                      rows="3"
+                      required
+                    />
+                  </div>
+                  
+                  <div className="mb-3">
+                    <label className="form-label fw-semibold">
+                      <i className="fas fa-user me-2 text-warning"></i>
+                      Owner
+                    </label>
+                    <input
+                      type="text"
+                      value={tasks.owner}
+                      placeholder="Enter task owner"
+                      onChange={handleChange}
+                      name="owner"
+                      className="form-control form-control-lg"
+                      required
+                    />
+                  </div>
+                  
+                  <div className="mb-4">
+                    <label className="form-label fw-semibold">
+                      <i className="fas fa-calendar me-2 text-warning"></i>
+                      Due Date
+                    </label>
+                    <input
+                      type="date"
+                      value={tasks.dueDate}
+                      onChange={handleChange}
+                      name="dueDate"
+                      className="form-control form-control-lg"
+                      required
+                    />
+                  </div>
+                  
+                  <div className="d-grid gap-2">
+                    <button type="submit" className="btn btn-warning btn-lg text-dark">
+                      <i className="fas fa-save me-2"></i>
+                      Update Task
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => navigate("/tasks")}
+                      className="btn btn-outline-secondary btn-lg"
+                    >
+                      <i className="fas fa-arrow-left me-2"></i>
+                      Back to Tasks
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
