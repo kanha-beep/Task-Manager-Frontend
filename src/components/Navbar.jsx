@@ -1,12 +1,17 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
+import api from "../init/api";
 
 export default function Navbar({isLoggedIn}) {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
   
   const closeNavbar = () => setIsOpen(false);
-  
+  const handleLogout  = async () => {
+    // Implement logout logic here
+    await api.post("/tasks/auth/logout");
+    setIsOpen(false);
+  }
   // Close navbar when route changes
   useEffect(() => {
     setIsOpen(false);
@@ -80,9 +85,8 @@ export default function Navbar({isLoggedIn}) {
             ) : (
               <li className="nav-item">
                 <Link 
-                  to="/logout" 
                   className="nav-link text-warning"
-                  onClick={closeNavbar}
+                  onClick={handleLogout}
                 >
                   <i className="fas fa-sign-out-alt me-1"></i>
                   <span className="d-lg-inline">Logout</span>

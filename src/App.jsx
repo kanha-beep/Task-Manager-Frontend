@@ -24,7 +24,6 @@ function App() {
             <Route path="/tasks/new" element={<NewTasks />} />
             <Route path="/tasks/:id" element={<Tasks />} />
             <Route path="/auth" element={<Auth isLoggedIn={isLoggedIn} setIsLoggedIn={setIsLoggedIn} />} />
-            <Route path="/logout" element={<Logout isLoggedIn={isLoggedIn} setIsLoggedIn={setIsLoggedIn} />} />
           </Routes>
         </main>
       </div>

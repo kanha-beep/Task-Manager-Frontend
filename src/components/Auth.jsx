@@ -2,7 +2,7 @@ import api from "../init/api.js";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-export default function Auth({ isLoggedIn, setIsLoggedIn }) {
+export default function Auth({setIsLoggedIn }) {
   const [isPage, setIsPage] = useState(true);
   const url = isPage ? "login" : "signup";
   const [data, setData] = useState({ username: "", password: "", email: "" });
@@ -10,7 +10,8 @@ export default function Auth({ isLoggedIn, setIsLoggedIn }) {
   const [alert, setAlert] = useState("");
   const navigate = useNavigate();
   const handleChange = (e) => {
-    setData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    const { name, value } = e.target;
+    setData((prev) => ({ ...prev, [name]: value }));
   };
   const handleSubmitRegistration = async (e) => {
     e.preventDefault();
@@ -49,7 +50,7 @@ export default function Auth({ isLoggedIn, setIsLoggedIn }) {
         setData({ username: "", password: "" });
         // setMsg("User registered Successfully")
         setAlert("success");
-        setIsLoggedIn(true)
+        setIsLoggedIn(true);
         return setIsPage(true);
       } catch (e) {
         if (e.response.status === 401) return console.log(e.response.data);
@@ -58,7 +59,7 @@ export default function Auth({ isLoggedIn, setIsLoggedIn }) {
           return console.log(e.response.data);
         }
         if (e.response.status === 403) return console.log(e.response.data);
-        setIsLoggedIn(false)
+        setIsLoggedIn(false);
       }
   };
   return (
