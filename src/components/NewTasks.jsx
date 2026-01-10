@@ -4,7 +4,6 @@ import api from "../init/api.js";
 
 export default function NewTasks() {
   const [priorityLevel, setPriorityLevel] = useState("");
-  const token = localStorage.getItem("tokens");
   const navigate = useNavigate();
   const [tasks, setTasks] = useState({
     name: "",
@@ -24,7 +23,6 @@ export default function NewTasks() {
       const res = await api.post("/tasks/new", tasks, {
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
         },
       });
       console.log("data recd from axios backend", res.data);

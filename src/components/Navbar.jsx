@@ -1,10 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 
-export default function Navbar() {
+export default function Navbar({isLoggedIn}) {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
-  const token = localStorage.getItem("token");
   
   const closeNavbar = () => setIsOpen(false);
   
@@ -67,7 +66,7 @@ export default function Navbar() {
                 <span className="d-lg-inline">New Task</span>
               </Link>
             </li>
-            {!token ? (
+            {!isLoggedIn ? (
               <li className="nav-item">
                 <Link 
                   to="/auth" 

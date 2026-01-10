@@ -1,20 +1,15 @@
-import api from "../init/api.js"
+import api from "../init/api.js";
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import "./AllTasks.css";
 export default function Tasks() {
-  const token = localStorage.getItem("tokens");
   const navigate = useNavigate();
   const [task, setTask] = useState(null);
   const [image, setImage] = useState("");
   const { id } = useParams();
   //get single task
   const singleTask = async () => {
-    const res = await api.get(`/tasks/${id}`, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
+    const res = await api.get(`/tasks/${id}`);
     setTask(res.data);
   };
   useEffect(() => {
@@ -24,16 +19,7 @@ export default function Tasks() {
   const handleUpload = async () => {
     const formData = new FormData();
     if (image) formData.append("image", image);
-    const res = await api.post(
-      `/tasks/${id}/image`,
-      formData,
-      {
-        headers: {
-          "Content-Type": "multipart/form-data",
-          Authorization: `Bearer ${token}`,
-        },
-      }
-    );
+    const res = await api.post(`/tasks/${id}/image`, formData);
     setImage(res.data.image.filename);
   };
   if (!task)
@@ -45,14 +31,17 @@ export default function Tasks() {
             <h3>Access Denied</h3>
             <p>You are not the owner of this task or the task doesn't exist.</p>
           </div>
-          <button className="btn btn-primary btn-lg" onClick={() => navigate("/tasks")}>
+          <button
+            className="btn btn-primary btn-lg"
+            onClick={() => navigate("/tasks")}
+          >
             <i className="fas fa-arrow-left me-2"></i>
             Back to Tasks
           </button>
         </div>
       </div>
     );
-    
+
   return (
     <div className="min-vh-100 bg-light" style={{ paddingTop: "80px" }}>
       <div className="container py-5">
@@ -65,7 +54,7 @@ export default function Tasks() {
                   Task Details
                 </h2>
               </div>
-              
+
               <div className="card-body p-0">
                 <div className="row g-0">
                   {/* Task Information */}
@@ -77,7 +66,7 @@ export default function Tasks() {
                           {task.name}
                         </h3>
                       </div>
-                      
+
                       <div className="row g-3">
                         <div className="col-12 col-md-6">
                           <div className="border rounded p-3 h-100">
@@ -88,7 +77,7 @@ export default function Tasks() {
                             <p className="fw-bold mb-0">{task.owner}</p>
                           </div>
                         </div>
-                        
+
                         <div className="col-12 col-md-6">
                           <div className="border rounded p-3 h-100">
                             <h6 className="text-muted mb-2">
@@ -98,7 +87,7 @@ export default function Tasks() {
                             <p className="fw-bold mb-0">{task.dueDate}</p>
                           </div>
                         </div>
-                        
+
                         <div className="col-12">
                           <div className="border rounded p-3">
                             <h6 className="text-muted mb-2">
@@ -108,7 +97,7 @@ export default function Tasks() {
                             <p className="mb-0">{task.desc}</p>
                           </div>
                         </div>
-                        
+
                         {task.level?.name && (
                           <div className="col-12 col-md-6">
                             <div className="border rounded p-3 h-100">
@@ -120,7 +109,7 @@ export default function Tasks() {
                             </div>
                           </div>
                         )}
-                        
+
                         {task.boss?._id && (
                           <div className="col-12 col-md-6">
                             <div className="border rounded p-3 h-100">
@@ -133,7 +122,7 @@ export default function Tasks() {
                           </div>
                         )}
                       </div>
-                      
+
                       <div className="mt-4">
                         <button
                           className="btn btn-warning btn-lg me-3"
@@ -145,7 +134,7 @@ export default function Tasks() {
                       </div>
                     </div>
                   </div>
-                  
+
                   {/* Image Section */}
                   <div className="col-12 col-lg-4 bg-light">
                     <div className="p-4 h-100">
@@ -153,20 +142,26 @@ export default function Tasks() {
                         <i className="fas fa-image me-2"></i>
                         Task Image
                       </h5>
-                      
+
                       {task.image?.filename && (
                         <div className="mb-3">
                           <img
                             src={`http://localhost:3000/tasksUploads/${task.image.filename}`}
                             className="img-fluid rounded shadow-sm"
                             alt="Task"
-                            style={{ maxHeight: '200px', width: '100%', objectFit: 'cover' }}
+                            style={{
+                              maxHeight: "200px",
+                              width: "100%",
+                              objectFit: "cover",
+                            }}
                           />
                         </div>
                       )}
-                      
+
                       <div className="mb-3">
-                        <label className="form-label fw-semibold">Upload New Image</label>
+                        <label className="form-label fw-semibold">
+                          Upload New Image
+                        </label>
                         <input
                           type="file"
                           name="image"
@@ -175,9 +170,9 @@ export default function Tasks() {
                           accept="image/*"
                         />
                       </div>
-                      
-                      <button 
-                        className="btn btn-success w-100" 
+
+                      <button
+                        className="btn btn-success w-100"
                         onClick={handleUpload}
                         disabled={!image}
                       >
@@ -188,11 +183,11 @@ export default function Tasks() {
                   </div>
                 </div>
               </div>
-              
+
               <div className="card-footer bg-white py-3">
                 <div className="text-center">
-                  <button 
-                    onClick={() => navigate("/tasks")} 
+                  <button
+                    onClick={() => navigate("/tasks")}
                     className="btn btn-outline-primary btn-lg"
                   >
                     <i className="fas fa-arrow-left me-2"></i>

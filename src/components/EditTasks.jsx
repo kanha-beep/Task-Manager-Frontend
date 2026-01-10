@@ -1,9 +1,8 @@
-import api from "../init/api.js"
+import api from "../init/api.js";
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 export default function EditTasks() {
-  const token = localStorage.getItem("tokens");
   const { id } = useParams();
   const navigate = useNavigate();
   const [tasks, setTasks] = useState({
@@ -20,7 +19,6 @@ export default function EditTasks() {
     const res = await api.get(`/tasks/${id}`, {
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
       },
     });
     console.log("details for edit", res.data);
@@ -61,7 +59,7 @@ export default function EditTasks() {
                   Edit Task
                 </h2>
               </div>
-              
+
               <div className="card-body p-4">
                 <form onSubmit={handleEditTasks}>
                   <div className="mb-3">
@@ -79,7 +77,7 @@ export default function EditTasks() {
                       required
                     />
                   </div>
-                  
+
                   <div className="mb-3">
                     <label className="form-label fw-semibold">
                       <i className="fas fa-align-left me-2 text-warning"></i>
@@ -95,7 +93,7 @@ export default function EditTasks() {
                       required
                     />
                   </div>
-                  
+
                   <div className="mb-3">
                     <label className="form-label fw-semibold">
                       <i className="fas fa-user me-2 text-warning"></i>
@@ -111,7 +109,7 @@ export default function EditTasks() {
                       required
                     />
                   </div>
-                  
+
                   <div className="mb-4">
                     <label className="form-label fw-semibold">
                       <i className="fas fa-calendar me-2 text-warning"></i>
@@ -126,9 +124,12 @@ export default function EditTasks() {
                       required
                     />
                   </div>
-                  
+
                   <div className="d-grid gap-2">
-                    <button type="submit" className="btn btn-warning btn-lg text-dark">
+                    <button
+                      type="submit"
+                      className="btn btn-warning btn-lg text-dark"
+                    >
                       <i className="fas fa-save me-2"></i>
                       Update Task
                     </button>

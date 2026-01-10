@@ -3,7 +3,6 @@ import React, { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 // import "./AllTasks.css";
 export default function AllTasks() {
-  const token = localStorage.getItem("tokens");
   const location = useLocation();
   const navigate = useNavigate();
   const [tasks, setTasks] = useState([]);
@@ -42,13 +41,7 @@ export default function AllTasks() {
   const getTasks = async () => {
     try {
       const res = await api.get(
-        `/tasks?pager=${pager}&sort=${sort}&search=${appliedSearch}&filter=${filter}`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+        `/tasks?pager=${pager}&sort=${sort}&search=${appliedSearch}&filter=${filter}`);
       setCountPage(res.data.pager);
       setTasks(res.data.tasks);
       setTotalPages(res.data.totalPagesPerPage);

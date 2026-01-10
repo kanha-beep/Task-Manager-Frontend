@@ -4,13 +4,8 @@ import api from "../init/api.js";
 
 export default function Dashboard() {
   const [tasks, setTasks] = useState({ total: 0, done: 0, pending: 0 });
-  const token = localStorage.getItem("tokens");
   const getDashboard = async () => {
-    const res = await api.get("/tasks/dashboard", {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
+    const res = await api.get("/tasks/dashboard");
     // console.log("get details for dashboard", res.data);
     setTasks(res.data);
   };

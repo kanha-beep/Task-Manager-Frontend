@@ -2,7 +2,7 @@ import api from "../init/api.js";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-export default function Auth() {
+export default function Auth({ isLoggedIn, setIsLoggedIn }) {
   const [isPage, setIsPage] = useState(true);
   const url = isPage ? "login" : "signup";
   const [data, setData] = useState({ username: "", password: "", email: "" });
@@ -18,10 +18,11 @@ export default function Auth() {
     if (isPage) {
       try {
         // console.log("data ready for login", data);
+
         const res = await api.post(`/tasks/auth/${url}`, data);
         //got token
+        setIsLoggedIn(true);
         console.log("login role", res.data);
-        localStorage.setItem("token", res.data.token);
         return navigate("/dashboard");
       } catch (e) {
         if (e.response.status === 401) return console.log(e.response.data);
@@ -37,6 +38,7 @@ export default function Auth() {
           setIsPage(true);
           return console.log(e.response.data);
         }
+        setIsLoggedIn(false);
       }
       //sign up
     } else
@@ -47,6 +49,7 @@ export default function Auth() {
         setData({ username: "", password: "" });
         // setMsg("User registered Successfully")
         setAlert("success");
+        setIsLoggedIn(true)
         return setIsPage(true);
       } catch (e) {
         if (e.response.status === 401) return console.log(e.response.data);
@@ -55,6 +58,7 @@ export default function Auth() {
           return console.log(e.response.data);
         }
         if (e.response.status === 403) return console.log(e.response.data);
+        setIsLoggedIn(false)
       }
   };
   return (
@@ -66,12 +70,19 @@ export default function Auth() {
               <div className="card-body p-5">
                 {/* Alert Message */}
                 {alertMsg && (
-                  <div className={`alert alert-${alert} alert-dismissible fade show`} role="alert">
+                  <div
+                    className={`alert alert-${alert} alert-dismissible fade show`}
+                    role="alert"
+                  >
                     {alertMsg}
-                    <button type="button" className="btn-close" onClick={() => setAlertMsg("")}></button>
+                    <button
+                      type="button"
+                      className="btn-close"
+                      onClick={() => setAlertMsg("")}
+                    ></button>
                   </div>
                 )}
-                
+
                 {/* Header */}
                 <div className="text-center mb-4">
                   <h2 className="fw-bold text-primary mb-2">
@@ -86,14 +97,18 @@ export default function Auth() {
                 <div className="btn-group w-100 mb-4" role="group">
                   <button
                     type="button"
-                    className={`btn ${isPage ? 'btn-primary' : 'btn-outline-primary'}`}
+                    className={`btn ${
+                      isPage ? "btn-primary" : "btn-outline-primary"
+                    }`}
                     onClick={() => setIsPage(true)}
                   >
                     Login
                   </button>
                   <button
                     type="button"
-                    className={`btn ${!isPage ? 'btn-primary' : 'btn-outline-primary'}`}
+                    className={`btn ${
+                      !isPage ? "btn-primary" : "btn-outline-primary"
+                    }`}
                     onClick={() => setIsPage(false)}
                   >
                     Sign Up
@@ -114,7 +129,7 @@ export default function Auth() {
                       required
                     />
                   </div>
-                  
+
                   {!isPage && (
                     <div className="mb-3">
                       <label className="form-label fw-semibold">Email</label>
@@ -129,7 +144,7 @@ export default function Auth() {
                       />
                     </div>
                   )}
-                  
+
                   <div className="mb-4">
                     <label className="form-label fw-semibold">Password</label>
                     <input
@@ -142,15 +157,20 @@ export default function Auth() {
                       required
                     />
                   </div>
-                  
-                  <button type="submit" className="btn btn-primary btn-lg w-100 mb-3">
+
+                  <button
+                    type="submit"
+                    className="btn btn-primary btn-lg w-100 mb-3"
+                  >
                     {isPage ? "Sign In" : "Create Account"}
                   </button>
                 </form>
-                
+
                 <div className="text-center">
                   <small className="text-muted">
-                    {isPage ? "Don't have an account? " : "Already have an account? "}
+                    {isPage
+                      ? "Don't have an account? "
+                      : "Already have an account? "}
                     <button
                       type="button"
                       className="btn btn-link p-0 text-decoration-none"

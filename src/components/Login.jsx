@@ -1,4 +1,4 @@
-import api from "../init/api.js"
+import api from "../init/api.js";
 import React, { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 
@@ -8,8 +8,6 @@ export default function Login() {
   const [alertMsg, setAlertMsg] = useState(location.state?.msg || "");
   const [alert] = useState(location.state?.alert || "danger");
   const [data, setData] = useState({ username: "", password: "", email: "" });
-  // const [dataSubmit, setDataSubmit] = useState(null)
-  //   const token = localStorage.getItem("tokens");
   const handleChange = (e) => {
     setData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
@@ -17,16 +15,9 @@ export default function Login() {
     try {
       e.preventDefault();
       console.log("sending", data);
-      const res = await api.post(
-        "/tasks/auth/login",
-        data,
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
+      const res = await api.post("/tasks/auth/login", data);
       console.log("data recd from axios", res.data);
       console.log("token recd after login", res.data.token);
-      localStorage.setItem("tokens", res.data.token);
       navigate("/", {
         state: {
           msg: "user logged in",
@@ -97,7 +88,6 @@ export default function Login() {
             </a>
           </form>
         </div>
-
       </div>
     </>
   );
